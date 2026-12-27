@@ -1,33 +1,19 @@
-# Render Blueprint for DocuMind AI (single web service).
-# Not applied or verified locally. Requires GEMINI_API_KEY to be set in the Render dashboard.
-# Render's local filesystem is ephemeral unless a persistent disk is attached;
-# for durable production data use an external MySQL database via DATABASE_URL/DB_USERNAME/DB_PASSWORD.
-
 services:
   - type: web
     name: documind-ai
     runtime: docker
     dockerfilePath: ./Dockerfile
     dockerContext: .
-    plan: starter
+    plan: free
     healthCheckPath: /api/docs/health
     envVars:
-      - key: PORT
-        fromService:
-          type: web
-          name: documind-ai
-          property: port
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
         value: gemini-3.5-flash-lite
       - key: UPLOAD_DIR
-        value: /opt/render/project/data/uploads
+        value: /tmp/documind/uploads
       - key: DATABASE_URL
-        value: jdbc:h2:file:/opt/render/project/data/documind;AUTO_SERVER=TRUE
+        value: jdbc:h2:file:/tmp/documind/documind;AUTO_SERVER=TRUE
       - key: ALLOWED_ORIGINS
         value: http://localhost:5173,http://localhost:3000
-    disk:
-      name: documind-data
-      mountPath: /opt/render/project/data
-      sizeGB: 1
