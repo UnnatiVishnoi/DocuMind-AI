@@ -1,0 +1,27 @@
+# DocuMind AI - safe defaults, no credentials committed.
+# Override via environment variables: PORT, DATABASE_URL, DB_USERNAME, DB_PASSWORD,
+# GEMINI_API_KEY, GEMINI_MODEL, UPLOAD_DIR, MAX_UPLOAD_SIZE.
+
+server.port=${PORT:8080}
+spring.application.name=DocuMind AI
+
+# H2 file-backed by default; set DATABASE_URL to use MySQL instead, e.g.
+# jdbc:mysql://localhost:3306/documind?createDatabaseIfNotExist=true&useSSL=false
+spring.datasource.url=${DATABASE_URL:jdbc:h2:file:./data/documind;AUTO_SERVER=TRUE}
+spring.datasource.username=${DB_USERNAME:sa}
+spring.datasource.password=${DB_PASSWORD:}
+spring.datasource.driver-class-name=${DB_DRIVER:}
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.open-in-view=false
+
+spring.servlet.multipart.max-file-size=${MAX_UPLOAD_SIZE:25MB}
+spring.servlet.multipart.max-request-size=${MAX_UPLOAD_SIZE:25MB}
+
+documind.upload-dir=${UPLOAD_DIR:./uploads}
+documind.chunk-size=${CHUNK_SIZE:500}
+documind.top-chunks=${TOP_CHUNKS:3}
+documind.gemini.api-key=${GEMINI_API_KEY:}
+documind.gemini.model=${GEMINI_MODEL:gemini-3.5-flash-lite}
+documind.allowed-origins=${ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+
+logging.level.root=INFO

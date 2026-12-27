@@ -1,0 +1,26 @@
+# Local secrets and runtime data - never push these
+.env
+.env.*
+application-local.properties
+data/
+uploads/
+*.mv.db
+*.lock.db
+*.pdf
+
+# Generated build output
+target/
+frontend/dist/
+backend/documind-ai/src/main/resources/static/
+node_modules/
+build/
+*.log
+
+# OS and IDE files
+.DS_Store
+.idea/
+*.iml
+.vscode/
+
+# Note: backend/documind-ai/src/main/resources/application.properties is intentionally
+# tracked because it contains only environment-variable placeholders and safe defaults.
